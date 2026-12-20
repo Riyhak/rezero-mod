@@ -49,6 +49,7 @@ public final class ReturnByDeath {
 		p.fallDistance = 0;
 		p.setAirSupply(p.getMaxAirSupply());
 		d.mana = PlayerData.MAX_MANA / 2;
+		d.scentTicks = 6000; // 5 dakika Cadi Kokusu
 
 		p.teleportTo(to, d.save.x, d.save.y, d.save.z, Set.of(), d.save.yaw, d.save.pitch, true);
 
@@ -63,5 +64,6 @@ public final class ReturnByDeath {
 			SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 0.5f);
 
 		Msg.send(p, Component.translatable("message.rezero.returned", d.deaths), false);
+		Msg.send(p, Component.translatable("message.rezero.scent"), false);
 	}
 }

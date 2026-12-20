@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:glistering_melon_slice",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "rezero:hoom_tome",
+    "count": 1
+  }
+}

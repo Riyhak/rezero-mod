@@ -172,7 +172,7 @@ public final class Spells {
 		for (LivingEntity e : hit) {
 			hurt(level, p, e, damage);
 			double force = ul ? 1.8 : 1.2;
-e.push(look.x * force, ul ? 0.5 : 0.3, look.z * force);
+			e.push(look.x * force, ul ? 0.5 : 0.3, look.z * force);
 		}
 		sound(level, p.position(), SoundEvents.PLAYER_ATTACK_SWEEP, 0.8f);
 		return true;
@@ -199,6 +199,67 @@ e.push(look.x * force, ul ? 0.5 : 0.3, look.z * force);
 		level.sendParticles(ParticleTypes.LAVA, c.x, c.y, c.z, ul ? 30 : 12, radius / 2, 0.3, radius / 2, 0.0);
 		ring(level, c, radius, ParticleTypes.FLAME);
 		sound(level, c, SoundEvents.FIRECHARGE_USE, 0.7f);
+		return true;
+	}
+
+	// ------------------------------------------------------------ Gorunmez El
+
+	/** Gorunmez El: hedefi uzaktan kendine ceker. Ul: havaya kaldirip yere vurur. */
+	public static boolean unseenHand(ServerLevel level, ServerPlayer p, boolean ul) {
+		LivingEntity target = targetEntity(level, p, ul ? 28.0 : 22.0);
+		if (target == null) return false;
+
+		Vec3 from = target.position();
+		Vec3 to = p.position();
+		Vec3 dir = to.subtract(from);
+		double len = Math.max(0.1, Math.sqrt(dir.x * dir.x + dir.z * dir.z));
+
+		if (ul) {
+			// Kaldir ve firlat: yukari savrulur, dusunce hasar alir
+			hurt(level, p, target, 8.0f);
+			target.push(0.0, 1.3, 0.0);
+			target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 2));
+			target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
+		} else {
+			hurt(level, p, target, 4.0f);
+			double pull = Math.min(2.0, 0.35 + len * 0.12);
+			target.push(dir.x / len * pull, 0.35, dir.z / len * pull);
+		}
+
+		// Gorunmez eller: mor/kara parcacik cizgileri
+		Vec3 start = p.getEyePosition().add(0, -0.4, 0);
+		Vec3 end = target.position().add(0, target.getBbHeight() / 2, 0);
+		beam(level, start, end, ParticleTypes.WITCH);
+		beam(level, start.add(0.25, 0.1, 0), end, ParticleTypes.SQUID_INK);
+		beam(level, start.add(-0.25, -0.1, 0), end, ParticleTypes.SQUID_INK);
+		level.sendParticles(ParticleTypes.WITCH, end.x, end.y, end.z, 25, 0.4, 0.5, 0.4, 0.05);
+		sound(level, target.position(), SoundEvents.ENDERMAN_TELEPORT, 0.6f);
+		return true;
+	}
+
+	// ------------------------------------------------------------------- Hoom
+
+	/** Hoom (sifa): kendini ve yakindaki oyunculari iyilestirir. Ul Hoom daha guclu ve genis. */
+	public static boolean hoom(ServerLevel level, ServerPlayer p, boolean ul) {
+		float amount = ul ? 12.0f : 6.0f;
+		double radius = ul ? 8.0 : 5.0;
+		boolean healedAny = false;
+
+		AABB box = new AABB(p.getX() - radius, p.getY() - radius, p.getZ() - radius,
+			p.getX() + radius, p.getY() + radius, p.getZ() + radius);
+		for (ServerPlayer other : level.getEntitiesOfClass(ServerPlayer.class, box,
+			e -> e.isAlive() && e.distanceToSqr(p) <= radius * radius)) {
+			if (other.getHealth() >= other.getMaxHealth()) continue;
+			other.heal(amount);
+			if (ul) other.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
+			level.sendParticles(ParticleTypes.HEART, other.getX(), other.getY() + 1.5, other.getZ(),
+				8, 0.4, 0.4, 0.4, 0.02);
+			healedAny = true;
+		}
+		if (!healedAny) return false;
+
+		ring(level, p.position(), radius * 0.6, ParticleTypes.HAPPY_VILLAGER);
+		sound(level, p.position(), SoundEvents.AMETHYST_BLOCK_CHIME, 1.2f);
 		return true;
 	}
 }

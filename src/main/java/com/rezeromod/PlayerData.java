@@ -7,6 +7,8 @@ public final class PlayerData {
 	public boolean returnByDeath = false;
 	public int deaths = 0;
 	public int mana = MAX_MANA;
+	/** Cadi Kokusu: kalan tick (canavarlar seni ceker). */
+	public int scentTicks = 0;
 	public SavePoint save = null;
 
 	public static final class SavePoint {

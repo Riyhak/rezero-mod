@@ -12,7 +12,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.Level;
 
 import java.io.IOException;
@@ -123,6 +125,19 @@ public final class ReZeroState {
 			if (d.returnByDeath && t % AUTO_SAVE_POINT_INTERVAL == 0 && isSafe(p)) {
 				if (setSavePoint(p)) {
 					Msg.send(p, Component.translatable("message.rezero.save_point"), true);
+				}
+			}
+
+			// Cadi Kokusu: yakindaki canavarlar seni hedef alir
+			if (d.scentTicks > 0) {
+				d.scentTicks--;
+				if (t % 20 == 0) {
+					ServerLevel lvl = (ServerLevel) p.level();
+					for (Mob m : lvl.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32.0),
+						e -> e.getType().getCategory() == MobCategory.MONSTER)) {
+						if (m.getTarget() == null) m.setTarget(p);
+					}
+					lvl.sendParticles(ParticleTypes.SQUID_INK, p.getX(), p.getY() + 1.0, p.getZ(), 4, 0.4, 0.6, 0.4, 0.01);
 				}
 			}
 

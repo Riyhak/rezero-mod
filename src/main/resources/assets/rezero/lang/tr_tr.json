@@ -17,7 +17,7 @@
   "hud.rezero.mana": "Od: %s / %s",
   "message.rezero.cast": "%s! (Od: %s / %s)",
   "message.rezero.no_mana": "Yeterli Od yok! Gereken %s, sende %s var.",
-  "message.rezero.no_target": "Görüş alanında hedef yok.",
+  "message.rezero.no_target": "Bu büyü için uygun hedef yok.",
   "message.rezero.mana_full": "Odun zaten dolu.",
   "message.rezero.already_awake": "Cadı'nın kokusu zaten üzerinde.",
   "message.rezero.awakened": "Kalbini soğuk bir şey kavrıyor... Ölümden Dönüş uyandı.",
@@ -27,5 +27,12 @@
   "command.rezero.yes": "uyanık",
   "command.rezero.no": "uykuda",
   "command.rezero.not_awake": "Ölümden Dönüş henüz uyanmadı.",
-  "command.rezero.bad_dimension": "Kayıt noktaları sadece Overworld, Nether ve End'de çalışır."
+  "command.rezero.bad_dimension": "Kayıt noktaları sadece Overworld, Nether ve End'de çalışır.",
+  "item.rezero.unseen_hand_tome": "Görünmez El Kitabı",
+  "item.rezero.hoom_tome": "Hoom Kitabı",
+  "spell.rezero.unseen_hand": "Görünmez El",
+  "spell.rezero.ul_unseen_hand": "Görünmez El: Fırlatış",
+  "spell.rezero.hoom": "Hoom",
+  "spell.rezero.ul_hoom": "Ul Hoom",
+  "message.rezero.scent": "Cadı Kokusu üzerine sindi... Canavarlar seni arıyor."
 }

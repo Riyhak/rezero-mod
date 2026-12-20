@@ -107,6 +107,9 @@ public final class ModItems {
 	public static final SpellItem FULA_TOME   = spell("fula_tome",   "fula",   Spells::fula,   10, 30, 20, Rarity.UNCOMMON);
 	public static final SpellItem GOA_TOME    = spell("goa_tome",    "goa",    Spells::goa,    15, 40, 30, Rarity.UNCOMMON);
 
+	public static final SpellItem UNSEEN_HAND_TOME = spell("unseen_hand_tome", "unseen_hand", Spells::unseenHand, 20, 45, 40, Rarity.EPIC);
+	public static final SpellItem HOOM_TOME   = spell("hoom_tome",   "hoom",   Spells::hoom,   25, 50, 60, Rarity.RARE);
+
 	public static final Item WITCH_FACTOR = register("witch_factor",
 		WitchFactorItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 	public static final Item MANA_CRYSTAL = register("mana_crystal",
@@ -123,6 +126,8 @@ public final class ModItems {
 				out.accept(MINYA_TOME);
 				out.accept(FULA_TOME);
 				out.accept(GOA_TOME);
+				out.accept(UNSEEN_HAND_TOME);
+				out.accept(HOOM_TOME);
 			})
 			.build();
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ReZeroMod.id("main"), tab);

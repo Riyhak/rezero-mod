@@ -17,7 +17,7 @@
   "hud.rezero.mana": "Od: %s / %s",
   "message.rezero.cast": "%s! (Od: %s / %s)",
   "message.rezero.no_mana": "Not enough Od! Needs %s, you have %s.",
-  "message.rezero.no_target": "No target in sight.",
+  "message.rezero.no_target": "No valid target for this spell.",
   "message.rezero.mana_full": "Your Od is already full.",
   "message.rezero.already_awake": "The Witch's scent already clings to you.",
   "message.rezero.awakened": "Something cold grips your heart... Return by Death has awakened.",
@@ -27,5 +27,12 @@
   "command.rezero.yes": "awakened",
   "command.rezero.no": "dormant",
   "command.rezero.not_awake": "Return by Death has not awakened.",
-  "command.rezero.bad_dimension": "Save points only work in the Overworld, Nether and End."
+  "command.rezero.bad_dimension": "Save points only work in the Overworld, Nether and End.",
+  "item.rezero.unseen_hand_tome": "Tome of the Unseen Hand",
+  "item.rezero.hoom_tome": "Tome of Hoom",
+  "spell.rezero.unseen_hand": "Unseen Hand",
+  "spell.rezero.ul_unseen_hand": "Unseen Hand: Hurl",
+  "spell.rezero.hoom": "Hoom",
+  "spell.rezero.ul_hoom": "Ul Hoom",
+  "message.rezero.scent": "The Witch's scent clings to you... monsters are hunting you."
 }

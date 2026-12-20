@@ -26,6 +26,12 @@
 - Fula: kitap + tüy + ametist parçası
 - Goa: kitap + alev tozu + ametist parçası
 
+**Yeni (v1.1)**
+- **Görünmez El Kitabı:** hedefi kendine çeker; Shift ile havaya fırlatıp zayıflatır.
+- **Hoom Kitabı:** kendini ve yakındaki oyuncuları iyileştirir (Ul Hoom: daha güçlü + yenilenme). Canı dolu olanlara etki etmez.
+- **Cadı Kokusu:** Ölümden Dönüş tetiklenince 5 dakika boyunca 32 blok içindeki canavarlar seni hedef alır.
+- Tarifler: Görünmez El = kitap + ender incisi + mürekkep kesesi + ametist parçası; Hoom = kitap + parıltılı kavun dilimi + ametist parçası.
+
 Komutlar: `/rezero status`, `/rezero save`. Hepsi yaratıcı sekmesinde "Re:Zero Büyüleri" altında.
 Oyuncu verisi `config/rezero_state.json` dosyasına kaydedilir.
 

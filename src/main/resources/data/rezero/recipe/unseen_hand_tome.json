@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:ender_pearl",
+    "minecraft:ink_sac",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "rezero:unseen_hand_tome",
+    "count": 1
+  }
+}
