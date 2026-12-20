@@ -171,9 +171,7 @@ public final class Spells {
 		}
 		for (LivingEntity e : hit) {
 			hurt(level, p, e, damage);
-			Vec3 push = look.scale(ul ? 1.6 : 1.1).add(0, ul ? 0.5 : 0.3, 0);
-			e.setDeltaMovement(push);
-			e.hurtMarked = true;
+			e.knockback(ul ? 1.8 : 1.2, -look.x, -look.z);
 		}
 		sound(level, p.position(), SoundEvents.PLAYER_ATTACK_SWEEP, 0.8f);
 		return true;

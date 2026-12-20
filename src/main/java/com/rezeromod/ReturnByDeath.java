@@ -62,6 +62,6 @@ public final class ReturnByDeath {
 		to.playSound((Player) null, d.save.x, d.save.y, d.save.z,
 			SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 0.5f);
 
-		p.displayClientMessage(Component.translatable("message.rezero.returned", d.deaths), false);
+		Msg.send(p, Component.translatable("message.rezero.returned", d.deaths), false);
 	}
 }

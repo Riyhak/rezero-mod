@@ -122,7 +122,7 @@ public final class ReZeroState {
 			// Return by Death: oyun kendi "kayit noktasini" belirler
 			if (d.returnByDeath && t % AUTO_SAVE_POINT_INTERVAL == 0 && isSafe(p)) {
 				if (setSavePoint(p)) {
-					p.displayClientMessage(Component.translatable("message.rezero.save_point"), true);
+					Msg.send(p, Component.translatable("message.rezero.save_point"), true);
 				}
 			}
 
@@ -130,7 +130,7 @@ public final class ReZeroState {
 			if (t % 10 == 0) {
 				var item = p.getMainHandItem().getItem();
 				if (item instanceof SpellItem || item == ModItems.MANA_CRYSTAL) {
-					p.displayClientMessage(
+					Msg.send(p, 
 						Component.translatable("hud.rezero.mana", d.mana, PlayerData.MAX_MANA), true);
 				}
 			}

@@ -42,11 +42,11 @@ public class SpellItem extends Item {
 		PlayerData d = ReZeroState.get(sp.getUUID());
 
 		if (!sp.isCreative() && d.mana < price) {
-			sp.displayClientMessage(Component.translatable("message.rezero.no_mana", price, d.mana), true);
+			Msg.send(sp, Component.translatable("message.rezero.no_mana", price, d.mana), true);
 			return InteractionResult.FAIL;
 		}
 		if (!caster.cast(serverLevel, sp, ul)) {
-			sp.displayClientMessage(Component.translatable("message.rezero.no_target"), true);
+			Msg.send(sp, Component.translatable("message.rezero.no_target"), true);
 			return InteractionResult.FAIL;
 		}
 
@@ -54,7 +54,7 @@ public class SpellItem extends Item {
 		sp.getCooldowns().addCooldown(sp.getItemInHand(hand), ul ? cooldownTicks * 2 : cooldownTicks);
 
 		String key = ul ? "spell.rezero.ul_" + spellKey : "spell.rezero." + spellKey;
-		sp.displayClientMessage(Component.translatable("message.rezero.cast",
+		Msg.send(sp, Component.translatable("message.rezero.cast",
 			Component.translatable(key), d.mana, PlayerData.MAX_MANA), true);
 		return InteractionResult.SUCCESS;
 	}
