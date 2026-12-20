@@ -1,3 +1,10 @@
+buildscript {
+	configurations.getByName('classpath').resolutionStrategy.eachDependency { details ->
+		if (details.requested.group == 'org.jetbrains.kotlin' && details.requested.name == 'kotlin-metadata-jvm') {
+			details.useVersion '2.2.21'
+		}
+	}
+}
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
