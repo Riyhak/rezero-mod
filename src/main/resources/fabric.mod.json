@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "rezero",
+  "version": "${version}",
+  "name": "Re:Zero Magic",
+  "description": "Re:Zero temali buyu modu: Return by Death, Od (mana), Shamak, Minya, Fula, Goa.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.rezeromod.ReZeroMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

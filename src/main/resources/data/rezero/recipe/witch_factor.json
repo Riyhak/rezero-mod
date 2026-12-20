@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["OAO", "ANA", "OAO"],
+  "key": {
+    "O": "minecraft:obsidian",
+    "A": "minecraft:amethyst_shard",
+    "N": "minecraft:nether_star"
+  },
+  "result": { "id": "rezero:witch_factor", "count": 1 }
+}

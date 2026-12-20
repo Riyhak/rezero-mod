@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:book", "minecraft:feather", "minecraft:amethyst_shard"],
+  "result": { "id": "rezero:fula_tome", "count": 1 }
+}

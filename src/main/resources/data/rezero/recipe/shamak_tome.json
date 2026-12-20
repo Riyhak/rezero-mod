@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:book", "minecraft:ink_sac", "minecraft:obsidian", "minecraft:amethyst_shard"],
+  "result": { "id": "rezero:shamak_tome", "count": 1 }
+}

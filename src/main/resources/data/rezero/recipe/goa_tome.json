@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:book", "minecraft:blaze_powder", "minecraft:amethyst_shard"],
+  "result": { "id": "rezero:goa_tome", "count": 1 }
+}
