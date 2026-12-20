@@ -171,7 +171,8 @@ public final class Spells {
 		}
 		for (LivingEntity e : hit) {
 			hurt(level, p, e, damage);
-			e.knockback(ul ? 1.8 : 1.2, -look.x, -look.z);
+			double force = ul ? 1.8 : 1.2;
+e.push(look.x * force, ul ? 0.5 : 0.3, look.z * force);
 		}
 		sound(level, p.position(), SoundEvents.PLAYER_ATTACK_SWEEP, 0.8f);
 		return true;
