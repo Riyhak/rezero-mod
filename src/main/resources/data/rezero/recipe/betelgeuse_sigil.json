@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OSO",
+    "SWS",
+    "OSO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "S": "minecraft:soul_sand",
+    "W": "rezero:witch_factor"
+  },
+  "result": {
+    "id": "rezero:betelgeuse_sigil",
+    "count": 1
+  }
+}

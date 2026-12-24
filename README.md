@@ -32,6 +32,12 @@
 - **Cadı Kokusu:** Ölümden Dönüş tetiklenince 5 dakika boyunca 32 blok içindeki canavarlar seni hedef alır.
 - Tarifler: Görünmez El = kitap + ender incisi + mürekkep kesesi + ametist parçası; Hoom = kitap + parıltılı kavun dilimi + ametist parçası.
 
+**Boss: Petelgeuse Romanée-Conti**
+- `Cadı Tarikatı Mührü` (tarif: ortada Cadı Faktörü, çevresinde dönüşümlü obsidyen ve ruh kumu) sağ tıklanınca boss çağrılır.
+- 300 can. Şimdilik görünümü vanilla bir büyücü (Evoker), özel model sonra.
+- Yetenekleri: **Görünmez Eller** (uzaktaki hedefi çeker ve yaralar), canı %50'nin altında **yer sarsıntısı + Shamak karanlığı**, %25'in altında **delirme** (hız ve güç).
+- Ödül: Görünmez El Kitabı, 6 Od Kristali, Cadı Faktörü.
+
 Komutlar: `/rezero status`, `/rezero save`. Hepsi yaratıcı sekmesinde "Re:Zero Büyüleri" altında.
 Oyuncu verisi `config/rezero_state.json` dosyasına kaydedilir.
 

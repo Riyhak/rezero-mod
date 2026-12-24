@@ -34,5 +34,9 @@
   "spell.rezero.ul_unseen_hand": "Unseen Hand: Hurl",
   "spell.rezero.hoom": "Hoom",
   "spell.rezero.ul_hoom": "Ul Hoom",
-  "message.rezero.scent": "The Witch's scent clings to you... monsters are hunting you."
+  "message.rezero.scent": "The Witch's scent clings to you... monsters are hunting you.",
+  "item.rezero.betelgeuse_sigil": "Witch Cult Sigil",
+  "hud.rezero.boss": "Petelgeuse  |  Health: %s / %s",
+  "message.rezero.boss_spawn": "Something is watching you... Petelgeuse has appeared!",
+  "message.rezero.boss_dead": "Petelgeuse is defeated. The unseen hands scatter."
 }

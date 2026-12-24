@@ -34,5 +34,9 @@
   "spell.rezero.ul_unseen_hand": "Görünmez El: Fırlatış",
   "spell.rezero.hoom": "Hoom",
   "spell.rezero.ul_hoom": "Ul Hoom",
-  "message.rezero.scent": "Cadı Kokusu üzerine sindi... Canavarlar seni arıyor."
+  "message.rezero.scent": "Cadı Kokusu üzerine sindi... Canavarlar seni arıyor.",
+  "item.rezero.betelgeuse_sigil": "Cadı Tarikatı Mührü",
+  "hud.rezero.boss": "Petelgeuse  |  Can: %s / %s",
+  "message.rezero.boss_spawn": "Bir şey seni izliyor... Petelgeuse ortaya çıktı!",
+  "message.rezero.boss_dead": "Petelgeuse yenildi. Görünmez eller dağıldı."
 }

@@ -19,6 +19,7 @@ public final class ReZeroMod implements ModInitializer {
 		ReZeroState.init();
 		ReturnByDeath.init();
 		ShamakZones.init();
+		BetelgeuseBoss.init();
 		ReZeroCommands.init();
 		LOGGER.info("Re:Zero Magic yuklendi. Subaru, basarilar!");
 	}

@@ -29,7 +29,7 @@ public final class Spells {
 
 	// ------------------------------------------------------------ yardimcilar
 
-	private static void sound(ServerLevel level, Vec3 pos, SoundEvent ev, float pitch) {
+	static void sound(ServerLevel level, Vec3 pos, SoundEvent ev, float pitch) {
 		level.playSound((Player) null, pos.x, pos.y, pos.z, ev, SoundSource.PLAYERS, 1.0f, pitch);
 	}
 
@@ -80,7 +80,7 @@ public final class Spells {
 		e.hurtServer(level, level.damageSources().playerAttack(p), amount);
 	}
 
-	private static void beam(ServerLevel level, Vec3 from, Vec3 to, ParticleOptions particle) {
+	static void beam(ServerLevel level, Vec3 from, Vec3 to, ParticleOptions particle) {
 		Vec3 dir = to.subtract(from);
 		double len = dir.length();
 		if (len < 0.01) return;
@@ -91,7 +91,7 @@ public final class Spells {
 		}
 	}
 
-	private static void ring(ServerLevel level, Vec3 c, double r, ParticleOptions particle) {
+	static void ring(ServerLevel level, Vec3 c, double r, ParticleOptions particle) {
 		for (int i = 0; i < 48; i++) {
 			double a = i * (Math.PI * 2 / 48);
 			level.sendParticles(particle, c.x + Math.cos(a) * r, c.y + 0.2, c.z + Math.sin(a) * r,

@@ -87,6 +87,23 @@ public final class ModItems {
 		}
 	}
 
+	/** Cadi Tarikati Muhru: sag tikla Petelgeuse'yi cagirir. */
+	public static class BetelgeuseSigilItem extends Item {
+		public BetelgeuseSigilItem(Properties props) {
+			super(props);
+		}
+
+		@Override
+		public InteractionResult use(Level level, Player player, InteractionHand hand) {
+			if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
+				return InteractionResult.SUCCESS;
+			}
+			if (BetelgeuseBoss.spawn(sl, sp) == null) return InteractionResult.FAIL;
+			sp.getItemInHand(hand).consume(1, sp);
+			return InteractionResult.SUCCESS;
+		}
+	}
+
 	// --------------------------------------------------------------- kayit
 
 	private static <T extends Item> T register(String name, Function<Item.Properties, T> factory, Item.Properties props) {
@@ -112,6 +129,8 @@ public final class ModItems {
 
 	public static final Item WITCH_FACTOR = register("witch_factor",
 		WitchFactorItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+	public static final Item BETELGEUSE_SIGIL = register("betelgeuse_sigil",
+		BetelgeuseSigilItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 	public static final Item MANA_CRYSTAL = register("mana_crystal",
 		ManaCrystalItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
@@ -128,6 +147,7 @@ public final class ModItems {
 				out.accept(GOA_TOME);
 				out.accept(UNSEEN_HAND_TOME);
 				out.accept(HOOM_TOME);
+				out.accept(BETELGEUSE_SIGIL);
 			})
 			.build();
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ReZeroMod.id("main"), tab);

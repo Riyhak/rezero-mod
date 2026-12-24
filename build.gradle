@@ -1,10 +1,12 @@
 buildscript {
+	// Loom 1.17-SNAPSHOT, kotlin-metadata-jvm 2.3.20 ister ama bu surum cozumlenemedi; mevcut bir surume sabitliyoruz.
 	configurations.getByName('classpath').resolutionStrategy.eachDependency { details ->
 		if (details.requested.group == 'org.jetbrains.kotlin' && details.requested.name == 'kotlin-metadata-jvm') {
 			details.useVersion '2.2.21'
 		}
 	}
 }
+
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
