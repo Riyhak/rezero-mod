@@ -11,7 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -49,7 +49,7 @@ public final class BetelgeuseBoss {
 	// ---------------------------------------------------------------- spawn
 
 	public static Mob spawn(ServerLevel level, ServerPlayer p) {
-		Mob boss = EntityType.evoker.create(level, EntitySpawnReason.MOB_SUMMONED);
+		Mob boss = EntityTypes.WITHER_SKELETON.create(level, EntitySpawnReason.MOB_SUMMONED);
 		if (boss == null) return null;
 
 		Vec3 pos = p.position().add(p.getLookAngle().scale(6.0));
