@@ -49,7 +49,7 @@ public final class BetelgeuseBoss {
 	// ---------------------------------------------------------------- spawn
 
 	public static Mob spawn(ServerLevel level, ServerPlayer p) {
-		Mob boss = EntityType.EVOKER.create(level, EntitySpawnReason.MOB_SUMMONED);
+		Mob boss = EntityType.WITHER_SKELETON.create(level, EntitySpawnReason.MOB_SUMMONED);
 		if (boss == null) return null;
 
 		Vec3 pos = p.position().add(p.getLookAngle().scale(6.0));
